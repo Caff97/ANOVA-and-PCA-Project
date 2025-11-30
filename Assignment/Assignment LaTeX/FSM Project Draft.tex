@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{helvet}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb}
+\usepackage{setspace}
+\usepackage{graphicx, caption, float}
+\onehalfspacing
+%%%%%%%%%%
+%%%%%%%%%%
+
+% Titles
+\title{F79PS Further Statistical Methods Assignment}
+\author{Connor McCaffery H00190287}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Question 1}
+
+A group of researchers conducted a survey to investigate whether differences in age groups and gender contribute to less-than-desirable sleep. The study utilised the Total Sleepiness and Associated Sensations Scale (TotSAS), which measures sleepiness and related feelings. This scale quantifies an individual’s overall sleepiness level, with total scores ranging from 5 to 50. A score of 5 indicates low sleepiness, while a score of 50 reflects extreme sleepiness. The TotSAS is based on responses to 5 questions in the questionnaire:
+
+\begin{itemize}
+\item “Please rate how fatigued you have felt over the past month",
+\item “Please rate how lethargic you have felt over the past month”,
+\item “Please rate how tired you have felt over the past month”,
+\item "Please rate how sleepy you have felt over the past month”, and
+\item “Please rate how much you have felt lacking in energy over the past month”.
+\end{itemize}
+
+A score of 1 corresponds to “not at all”, while a score of 10 signifies “to a great extent”. These scores are then summed to provide the total TotSAS score. In the study, TotSAS scores were categorised by gender (male and female) and age group (younger than 37, 37-49, and 50+). The dataset comprises responses from 42 individuals who were randomly selected to participate in the survey.
+
+\subsection{Most Suitable Way to Perform Analysis on the Data}
+
+When analysing data with one dependent variable and two independent variables, the most appropriate statistical method is two-way analysis of variance (ANOVA). This method allows us to test the main effects of each independent variable (or factor) and to determine whether there is a significant intereaction between them, showing how the combined influence of the two factors affects the dependent variable. 
+
+\subsection{Assumptions Required for Factorial ANOVA}
+
+For our two-way ANOVA to be valid, we need the following assumptions to hold:
+
+\begin{itemize}
+\item Independece,
+\item Normality, and
+\item Equal variances.
+\end{itemize}
+
+The independence assumption can be concluded from the way that the experiment is set up. \\
+To check for normality, we use the following table to test normality for the "age" variable:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{normality table age.png}
+	\caption{Tests of Normality for Age}
+	\label{fig:Q1NormalityAge}
+\end{figure}
+
+Observe that the p-value for both the Kolmogorov-Smirnov and Shapiro-Wilk tests are larger than $0.1$, indicating no evidence against the asumption of normality. However, for the age group of $50 +$, the K-S returned a small p-value, suggesting that there is strong evidence against normality. We can further analyse this by examining the Q-Q plot below:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{qq plot 50plus.png}
+	\caption{Q-Q Plot Age 50+}
+	\label{fig:Q1qq50+}
+\end{figure}
+
+As we can see from Figure~\ref{fig:Q1qq50+}, most of the data points lie close to the reference line, indicating that the distribution does not substantially deviate from normality. Therefore, it is reasonable to assume that the data come from a normal population and proceed with the analysis.
+
+Similar as above, we use the following table to test for normality for the "gender" variable:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{normality table gender.png}
+	\caption{Tests of Normality for Gender}
+	\label{fig:Q1NormalityGender}
+\end{figure}
+
+Once again, we observe that the p-value for both tests are larger than $0.1$. This suggests that there is no evidence against normality. \\
+Finally, we check for equality of variances by using the following table:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{variance table.png}
+	\caption{Test of Equal Variances}
+	\label{fig:Q1Variance}
+\end{figure}
+
+Since the p-values are all larger than $0.1$, then there is no evidence against the equality of variances. With this final check, all three of our required assumptions are valid. Thus, we can continue with our analysis. 
+
+
+\subsection{Interaction Hypothesis Test}
+
+The first hypothesis test we will consider is the interaction test. That is, we wish to test if there is evidence to suggest that there is an interaction between the two factors. We have: 
+\begin{itemize}
+\item Null hypothesis $H_0: \text{there is no interaction between 2 factors}$, 
+\item Alternative hypothesis $H_1: \text{there is interaction between 2 factor}$. 
+\end{itemize}
+
+\subsection{Independent Variables Interaction}
+
+The SPSS output for the two-way ANOVA is:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{two way anova table.png}
+	\caption{Two-way ANOVA Table}
+	\label{fig:Q1ANOVA}
+\end{figure}
+
+First we check the interaction test between the independent variables - in this case "gender" and "age". We observe from Figure 1 that the P-value $= 0.869$, suggesting that there is no evidence at all of an interaction between gender and age when we are measuring the TotSAS scores. \\
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{marginal means plot.png}
+	\caption{Marginal Means Plot}
+	\label{fig:1meansplot}
+\end{figure}
+
+As the lines are non-parallel, this can suggest that there is an interaction between age and gender. However, since the p-value was $0.869$, this told us that there is no evidence at all of an interaction. Moreover, we observe that the lines are "almost" parallel, which indicates that the differences in slopes in the plot are small relative to the variability of the data. So a reason that the lines are not parallel may be due to sampling noise.
+
+
+\subsection{Follow-up}
+
+Since we reject the interaction null hypothesis $H_0$, we follow up on gender and age separately. 
+
+\subsubsection{Gender Hypothesis Test}
+
+Next, we wish to test if there is evidence to suggest that there is an interaction due to gender. We have: 
+
+\begin{itemize}
+\item Null hypothesis $H_0: \text{there is an effect due to gender}$, 
+\item Alternative hypothesis $H_1: \text{there is no effect due to gender}$. 
+\end{itemize}
+
+From Figure~\ref{fig:Q1ANOVA}, we observed a gender p-value of $0.151$, which suggests that there is no evidence of an effect on the TotSAS scores due to gender. So we will ignore the gender variable and continue with our analysis.
+
+
+\subsubsection{Age Hypothesis Test}
+
+Finally, we wish to test if there is evidence to suggest that there is an interaction due to age. We have: 
+
+\begin{itemize}
+\item Null hypothesis $H_0: \text{there is an effect due to age}$, 
+\item Alternative hypothesis $H_1: \text{there is no effect due to age}$. 
+\end{itemize}
+
+From Figure~\ref{fig:Q1ANOVA} the age test P-value $= 0.035$ which indicates that there is some evidence that there is an effect due to age. 
+
+
+\subsection{Table of Means and Standard Errors}
+
+Our follow-up will involve exploring the differences due to age using a table of means and s.e.'s : 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{table of means ses age.png}
+	\caption{Two-way Table of Means and Standard Errors}
+	\label{fig:Q1MSES}
+\end{figure}
+
+From Figure 6, we can see that the mean TotSAS scores differ across age groups. Participants aged under 37 had the highest mean score (30.07), followed by those aged 50+ (28.93), and those aged 37–49 had the lowest mean (22.29). The 95\% confidence intervals for these means show minimal overlap between the younger and middle age groups, suggesting that the difference in TotSAS between these groups is likely statistically significant. This supports the ANOVA result indicating an age-related effect, where younger participants tend to score higher on TotSAS than older ones. \\
+
+
+\subsection{Power and Eta-Squared}
+
+From Figure~\ref{fig:Q1ANOVA} we observe that $\eta^2 = 0.170$. This value quantifies the size of the effect due to the factor (age group). Therefore this indicates that there is a large effect size for the factor age group, meaning that the age group an individual belongs to explains a meaningful proportion of the variance in TotSAS scores. \\
+The power of the test represents the probability of correctly rejecting the null hypothesis $H_0$ when it is false, with higher values being more desirable. In this case, the observed power is 0.639, suggesting a reasonable likelihood of detecting a true effect if one exists. Whilst not the largest power value, this is still a relatively strong power and it indicates that the age group has an effect on TotSAS scores.
+
+
+\subsection{Conclusion and Final Thoughts}
+
+In conclusion, the two-way ANOVA indicated no significant interaction between age and gender in relation to sleepiness levels. While no gender effect was observed, there was some evidence of a significant effect due to age. This suggests that age may be a factor in influencing sleepiness, with younger participants giving higher TotSAS scores in comparison with the other age groups. This analysis found that variations in sleepiness are primarily caused by age rather than gender.
+
+
+\section{Question 2}
+
+Scientists are interested in predicting the age of abalone using physical measurements. Traditionally, the age of an abalone is determined by cutting the shell through the cone, staining it, and counting the number of rings under a microscope – a tedious and time-consuming process. Therefore, alternative measurements such as various types of weight, length, diameter, and height, which are easier to obtain, are used to estimate age. Data were collected from a sample of 400 abalones by the  aroona Marine Research Laboratories in Tasmania, Australia. \\
+The abalone dataset includes the following 7 descriptive features
+
+\begin{enumerate}
+\item Sex, which indicates whether an abalone is male, female, or infant
+\item Length, which is the longest dimension of the shell
+\item Diameter, which is the dimension of the shell perpendicular to the length
+\item Height, which is the dimension of the body inside the shell
+\item Whole weight, which is the weight of the entire abalone
+\item Shucked weight, which is the weight of the abalone itself
+\item Viscera weight, which is the weight of the abalone internal organs
+\end{enumerate}
+
+\subsection{Most Suitable Way to Perform Analysis on the Data}
+
+When we explore a dataset of this form, we can consider using Principal Components Analysis (PCA). The goal is to reduce the dimensionality of the data whilst retaining as must of the original information as possible. PCA calculates new, simpler components that optimally explain the variation in the data. This allows us to visualise and explore the main sources of variability effectively. Furthermore from Figure~8,
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\textwidth]{k-b test.png}
+	\caption{Bartlett's Test}
+	\label{fig:Q2bart}
+\end{figure}
+
+we observe that the significance value of Bartlett's test of sphericity is $\le 0.001$ which means there is overwhelming evidence that the data are suitable for PCA. Another reason PCA is suitable in this case comes from the following table:
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.4\textwidth]{communalities.png}
+	\caption{Table of Communalities}
+	\label{fig:Q2comu}
+\end{figure}
+
+All of the communalities are high values, which is desirable. A high communality value idicates that a large proportion of the variance in each observed variable is explained by the extracted components. That is, the factors capture most of the information contained in the original variables, supporting the use of PCA for this dataset. 
+
+
+\subsection{Why PCA is Valuable}
+
+PCA is particularly useful for marine researchers analysing datasets such as the abalone measurements in question, as it simplifies complex data. Marine datasets often include many correlated variables like length and weight. PCA reduces this complexity by combining these correlated variables into a smaller number of principal components that capture most of the variation in the data. Futhermore, PCA helps reveal which characteristics best explain age-related variation. By reducing the dimensionality of the data, marine researchers can visualise and explore potential difference between male, female, and infant abalones, as well as observe any natural clustering relating to age. Finally, PCA extracts the most informative variables, making it easier to understand variation in species traits and to build more efficient predictive models. \\
+Figure~\ref{fig:Q2totvar} below provides the output of the conducted PCA on the dataset.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{totalvar.png}
+	\caption{Table of Total Variance}
+	\label{fig:Q2totvar}
+\end{figure}
+
+
+\subsection{Factors Extracted}
+
+The sex variable cannot be included directly in the PCA because it is categorical data, so we will make use of this variable in our post-analysis interpretation. Otherwise, PCA was conducted on the other six continuous variables describing the characteristics of abalones. \\
+The decision on how many factors to extract was based on retaining components that have eigenvalues greater than 1 since these explain more variance than the original variable. From Figure~\ref{fig:Q2totvar}, the first principal component has an eigenvalue of $5.608$, which accounts for $93.47\%$ of the total variance. The other components all had eigenvalues less than 1 and cumulatively explained less than $7\%$ of the total variance. We will force SPSS to select 2 factors in this case, even though the eigenvalue for the second component is less than 1, including it increases the cumulative explained variance to $96.662\%$. The reason we do not add any more components is that the additional increase in explained variance is minimal. Therefore, we retain the first two components is reasonable for this dataset. We can see this by looking at Figure~\ref{fig:Q2scree}, there is a huge drop in the scree plot from 1 to 2, but we also observe a slight decrease between 2 to 3 and then a minimal change onwards. \\
+The large amount of variance explained by the first component suggests that the underlying dimension represents "size" of the abalone, representing the overall scale, but not mass, of the abalone. The second component can be interpreted as "weight" of the abalone, representing a variable similar to size, but specifically on how heavy the abalone is. From the dataset, abalones that are larger and heavier will have higher scores on this extracted factor. \\
+Below is the component matrix for the dataset: 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.35\textwidth]{component mat.png}
+	\caption{Component Matrix}
+	\label{fig:Q2component mat}
+\end{figure}
+
+The component matrix shows that the first principal component has strong positive loadings across all physical measurements, indicating that it represents the overall size of an abalone. The second principal component, interpreted as weight, shows smaller and mixed loadings, suggesting that it captures variation in relative mass. Together, these components describe the main physical characteristics of abalones, with size showing the strongest relationship to age, whilst weight reflecrs secondary differences in body composition among the individual abalones.
+
+
+\subsection{Score Plot}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{score plot 2d.png}
+	\caption{Score Plot}
+	\label{fig:Q2score}
+\end{figure}
+
+Figure~\ref{fig:Q2score} shows the distribution of samples in terms of size (pc1) and weight (pc2). Most observations cluster near the origin. We can observe a positive trend between size and weight, with some nonlinearity suggesting variations in overall mass of an abalone.That is, as size increases weight tends to also increase. There are a few outliers which display disproportionate size-to-weight relationships. This plot is not easy to predict the age of an abalone based on size and weight, but we can observe that infant abalones are more likely to appear in the bottom-left region, and the males and females are likely to be in the upper-right region. There is considerable overlap between the samples, which further suggests that the score plot is not amazing for predicting the age of an abalone.
+
+
+\subsection{Rotated Factors and Scree Plot}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.35\textwidth]{rotatedmatrix.png}
+	\caption{Rotated Component Matrix}
+	\label{fig:Q2rotmat}
+\end{figure}
+
+After rotation, the two principal components became more distinct. Component 1 showed high loadings for length, diameter, and height, representing abalone size. Component 2 has strong loadings for whole weight, shucked weight, and viscera weight, which clearly corresponds to abalone weight. The rotation successfully separated the physical characteristics into two dimensions, allowing clearer interpretation. Since abalone size and weight both increase with age, these rotated components are useful for exploring age-prediction patterns with size being the dominant indicator for age. 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{scree.png}
+	\caption{Scree Plot}
+	\label{fig:Q2scree}
+\end{figure}
+
+The scree plot shows a steep decline after Component 1, followed by a more gradual decrease. This supports the conclusion that the first component explains most of the variation in the data, with subsequent components contributing little additional information.
+
+
+\subsection{Conclusion and Final Thoughts}
+
+In conclusions, the Principal Component Analysis (PCA) results demonstrate that the abalone dataset can be effectively summarised using two principal components, size and weight, which together explain over $96\%$ of the total variance of the data. The first component (size) measures the dimensions of the abalones, whilst the second component (weight) represents the mass of the abalones. The rotated factors table clarified these relationships, providing a clear distinction between overall size and mass related properties. \\
+The score plot revealed a positive nonlinear relationship between size and weight, consistent with biological expectation. While these factors correlate with abalone age, their overlap suggests that age cannot be accurately predicted from size and weight alone. Nevertheless, PCA proves valuable in simplifying and interpreting the dataset, revealing the dominant physical traits that underlie abalone total size and providing a solid foundation for further analysis and predictive modelling. 
+
+
+\end{document}
